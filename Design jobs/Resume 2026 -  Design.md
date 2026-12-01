@@ -86,23 +86,13 @@ Apr 2012 - Nov 2014
 * Designed SAML configuration in the Admin experience, a key sales requirement.
 * Advocated for reviving Uplink, Hightail’s file-request experience, and redesigned it using analysis of user content; it added 8,000 users and 45,000 file sends in its first 3 months.
 
-## **UX Designer at Tata Consultancy Services**
+## **Earlier experience (2010–2012)**
 
-Sep 2011 - Apr 2012
+UX Designer, Tata Consultancy Services (2011–2012): adapted Qualcomm’s dashboard-mounted compliance device for truck drivers into a smartphone app.
 
-* Adapted Qualcomm’s dashboard-mounted compliance device for commercial truck drivers into a smartphone app for in-cab use.
+User Researcher, University of Michigan School of Education (2010–2011): interviewed users and recommended improvements to a learning management system.
 
-## **User Researcher at University of Michigan School of Education**
-
-Sep 2010 - Apr 2011
-
-* Conducted user interviews and synthesized recommendations to improve a learning management system.
-
-## **Human-Factors Engineering Intern at** **Intel**
-
-Apr 2010 - Aug 2010
-
-* Worked with an HCI researcher to develop and conduct a user study on the internal home page for Intel’s 80,000+ users. Study included a hybrid survey/card sort sent to 340+ users, participatory design sessions, and 25+ user interviews.
+Human-Factors Engineering Intern, Intel (2010): ran a user study on the internal home page for Intel’s 80,000+ users, including a 340+ person survey/card sort and 25+ interviews.
 
 # EDUCATION
 
@@ -121,12 +111,6 @@ Sep 2002 - May 2007
 Dual degree: Bachelor of Science in Mathematics, Bachelor of Arts in English
 
 Minor in Computer Science
-
-# NOTABLE ACCOMPLISHMENTS
-
-* Awarded patent <!-- TODO: US20170270697A1 is the published application (A1); add the granted patent number (B1/B2) if you want it cited. --> for a hierarchical information visualizer as part of product reimagining at OpenGov.
-* Nominated for a UX Design Award as part of Cisco XDR project.
-* XDR work was featured in Cisco’s 2023 RSA announcement.
 
 # SKILLS & KEYWORDS
 

@@ -63,6 +63,9 @@ def finalize_docx(path, theme_path):
         fmt = level.find(tag('numFmt'))
         if fmt is not None and fmt.get(tag('val')) == 'bullet':
             set_element(properties(level, 'rPr'), 'rFonts', ascii=font, hAnsi=font, cs=font, hint='default')
+            # Pandoc indents bullet text 0.5 in per level; 0.25 in keeps more words per line.
+            depth = int(level.get(tag('ilvl'), 0)) + 1
+            set_element(properties(level, 'pPr'), 'ind', left=360 * depth, hanging=240)
     files['word/numbering.xml'] = ET.tostring(numbering, encoding='utf-8', xml_declaration=True)
     # Fail loudly if front matter was printed as body text instead of read as metadata.
     paragraphs = ET.fromstring(files['word/document.xml']).iter(tag('p'))
