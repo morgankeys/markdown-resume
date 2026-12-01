@@ -29,11 +29,15 @@ def apply(style, values):
         style.remove(link)
     run = properties(style, 'rPr')
     paragraph = properties(style, 'pPr')
-    # Remove built-in theme fonts, sizes, and colors before applying our values.
-    for name in ('rFonts', 'sz', 'szCs', 'color', 'b', 'bCs', 'i', 'iCs'):
+    # Remove built-in theme fonts, sizes, colors and letter spacing before applying our values.
+    # Pandoc's Subtitle carries character spacing and a list-level setting that the theme does not use.
+    for name in ('rFonts', 'sz', 'szCs', 'color', 'b', 'bCs', 'i', 'iCs', 'spacing', 'kern'):
         node = run.find(tag(name))
         if node is not None:
             run.remove(node)
+    numbering = paragraph.find(tag('numPr'))
+    if numbering is not None:
+        paragraph.remove(numbering)
     set_element(run, 'rFonts', ascii=values['font'], hAnsi=values['font'], eastAsia=values['font'], cs=values['font'])
     for name in ('sz', 'szCs'):
         set_element(run, name, val=round(values['size_pt'] * 2))
@@ -62,6 +66,8 @@ def finalize_docx(path, theme_path):
     for level in numbering.iter(tag('lvl')):
         fmt = level.find(tag('numFmt'))
         if fmt is not None and fmt.get(tag('val')) == 'bullet':
+            # Newer Pandoc writes U+F0B7 for the Symbol font, which has no glyph in a text font.
+            set_element(level, 'lvlText', val='•')
             set_element(properties(level, 'rPr'), 'rFonts', ascii=font, hAnsi=font, cs=font, hint='default')
             # Pandoc indents bullet text 0.5 in per level; 0.25 in keeps more words per line.
             depth = int(level.get(tag('ilvl'), 0)) + 1
