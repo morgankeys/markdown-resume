@@ -11,23 +11,19 @@ Denver, CO
 
 # SUMMARY
 
-* Product designer and builder with 15 years of experience turning ambiguous, emerging technology into 0→1 products, most recently genAI experiences at Google.
-
-* Designs AI and conversational experiences end to end: interaction models, information architecture and working coded prototypes (React, Claude Code, Antigravity) used to validate ideas and win buy-in.
-
+* Product designer and builder with 15 years of experience turning complex use-cases into intuitive products, including 0→1 launches and most recently genAI experiences at Google.
+* Full-stack, end-to-end designer: research, flows & interaction, information architecture, design systems, and working coded prototypes (React, Claude Code) used to validate ideas and win buy-in.
+* Primary designer on PM–design–engineering product teams at Hightail, OpenGov, BuildingConnected, Autodesk and Boardable, from enterprise SaaS products to platform-level, cross-division work at Autodesk.
 * Partners directly with executives and product, engineering and research leads to define new products. Patent co-inventor; HCI master’s (University of Michigan).
 
 # WORK EXPERIENCE
 
-## **Independent Product Designer & AI Builder at Independent / Self-employed**
+## **Independent Product Designer & AI Builder (Self-employed)**
 
 Sep 2026 - Present
 
-* Building an AI-prototyping kit that helps design teams get consistent, on-brand output from AI coding tools, to sharpen skills between full-time roles.
-
-* Validating the concept with feedback from design leaders and an industry expert.
-
-* Designing a brand and building a marketing site.
+* Building AI-driven development tools to enable better, more design-centric prototyping for designers and product teams.
+* Validating the concept with feedback from design leaders and industry experts.
 
 ## **UX Designer II (contract) at Google**
 
@@ -36,9 +32,7 @@ Jan 2026 - Aug 2026
 (Contract via Magnit Global)
 
 * Built an AI prototyping kit (design tokens, design-system primitives, and model skills) that improved the fidelity and consistency of Gemini-generated prototypes; piloted it with designers on the merchant team.
-
 * Prototyped core genAI flows for Business Home, Google’s next-gen merchant experience, in 8 weeks (summer 2026).
-
 * Leveraged AI extensively to support UX work by performing data analysis and creating proofs of concept.
 
 ## **Senior Product Designer (sole designer) at Boardable**
@@ -46,13 +40,9 @@ Jan 2026 - Aug 2026
 Aug 2024 - Jun 2025
 
 * Owned design across Boardable’s entire product suite as the company’s only designer, from roadmap shaping with the CPO through shipped UI.
-
 * Partnered with the CPO to define and ship Surveys, a 0→1 product that increased contract values.
-
 * Designed and shipped Public Ed Sites in a two-week sprint in order to capture a new customer segment that was left without a solution by a discontinued competitor product.
-
 * Designed a live in-meeting AI assistant: a panel that keeps a real-time transcript and lets attendees ask questions about the meeting as it happens. Also designed AI-generated meeting minutes.
-
 * Introduced a navigation model that let Boardable grow from one product to a multi-product platform.
 
 ## **UX Lead at DesignMap**
@@ -60,11 +50,8 @@ Aug 2024 - Jun 2025
 Jan 2022 - Aug 2024
 
 * UX Lead on a 5-person team that reimagined Cisco’s legacy security suite as the unified XDR experience featured in Cisco’s RSA 2023 announcement. Shaped the clickable prototype and UX direction, and guided two designers on the team. Co-presented to Cisco’s EVP of Security & Collaboration. Nominated for a UX Award.
-
 * Audited and provided recommendations on an e-commerce seller management experience.
-
 * Other notable clients included Google, Microsoft, and eBay.
-
 * Provided mentorship and project support to a junior designer.
 
 ## **Senior User Experience Designer at Autodesk**
@@ -72,7 +59,6 @@ Jan 2022 - Aug 2024
 Jun 2019 - Jan 2022
 
 * Led a multi-disciplinary team to integrate BuildingConnected with Autodesk’s unified authentication platform. Combined multiple sign-up/sign-in flows into a single unified experience for new and legacy users. 80% of users now sign-in with Autodesk-ID, with no significant drop-off.
-
 * Led an initiative to evaluate paths to full platform-product unification; presented findings to product group leaders and the division’s full design and research org. Identified how conflicting business models were blocking unification and how better models could improve down-market utilization.
 
 ## **Product Designer at BuildingConnected**
@@ -80,7 +66,6 @@ Jun 2019 - Jan 2022
 Jul 2017 - Jun 2019
 
 * Developed a grouping experience for RFPs to help subcontractors track related jobs, a major customer pain point and a first for the construction-tech industry.
-
 * Operationalized a style guide by building a Sketch component library and working with engineers to develop new front-end components. Improved color-palette accessibility. Evangelized to Design and Engineering teams.
 
 ## **Product Designer at OpenGov**
@@ -88,11 +73,8 @@ Jul 2017 - Jun 2019
 Nov 2014 - Jul 2017
 
 * Reimagined a tool for visualizing and editing financial taxonomies. Worked with subject-matter experts and the Customer Success team to develop a novel visualization/navigation that users found more usable and more enjoyable. Awarded a US patent.
-
 * Developed linked-inputs pattern to add flexibility and ease to flagship Budgeting product.
-
 * Worked with the data science team to improve data-visualization experience and concept a budget projection tool.
-
 * Concepted and launched an OpenGov Network experience to allow local governments to explore profiles of similar governments.
 
 ## **Product Designer at Hightail** (formerly YouSendIt)
@@ -100,9 +82,7 @@ Nov 2014 - Jul 2017
 Apr 2012 - Nov 2014
 
 * Concepted and shipped an admin experience that allowed organizations to track and restrict file sharing activity, meeting critical security needs, and helping establish Hightail as an enterprise-level product.
-
 * Implemented SAML configuration in Admin experience, a key sales requirement.
-
 * Advocated for and redesigned a file-request experience. Analyzed user content and improved user experience in a data-driven process.
 
 ## **UX Designer at Tata Consultancy Services**
@@ -144,9 +124,7 @@ Minor in Computer Science
 # NOTABLE ACCOMPLISHMENTS
 
 * Awarded patent (US20170270697A1) for a hierarchical information visualizer as part of product reimagining at OpenGov.
-
 * Nominated for UX Award as part of Cisco XDR project.
-
 * XDR work was featured in Cisco’s 2023 RSA announcement.
 
 # SKILLS & KEYWORDS
@@ -161,4 +139,4 @@ Minor in Computer Science
 
 **AI and emerging tools:** AI product design (features), context and memory design, prompt engineering for design, AI-assisted prototyping (Figma Make, Replit), design-to-code automation
 
-**Technical:** HTML/CSS, React/JavaScript, SQL, Cursor, Claude Code, Antigravity, Jetski
+**Technical:** HTML/CSS, React/JavaScript, SQL, Cursor, Claude Code, Antigravity
