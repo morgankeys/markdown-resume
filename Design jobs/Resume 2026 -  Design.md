@@ -23,8 +23,8 @@ Denver, CO
 
 Sep 2026 - Present
 
-* Building AI-driven development tools to enable better, more design-centric prototyping for designers and product teams.
-* Validating the concept with feedback from design leaders and industry experts.
+* Building open-source AI prototyping tools that help designers produce higher-fidelity, on-system prototypes.
+* Sharing the kit publicly on GitHub ([github.com/morgankeys](https://github.com/morgankeys)); used it to rebuild the portfolio site [morgankeys.com](http://morgankeys.com). <!-- REVIEW: drafted wording -->
 
 ## **UX Designer II (contract) at Google**
 
@@ -34,7 +34,7 @@ Jan 2026 - Aug 2026
 
 * Built an AI prototyping kit (design tokens, design-system primitives, and model skills) that improved the fidelity and consistency of Gemini-generated prototypes; piloted it with designers on the merchant team.
 * Prototyped core genAI flows for Business Home, Google’s next-gen merchant experience, in 8 weeks (summer 2026).
-* Leveraged AI extensively to support UX work by performing data analysis and creating proofs of concept.
+* Led discovery for genAI features in Google Merchant Center, and designed emails and in-product prompts aimed at changing merchant behavior and moving key metrics. <!-- REVIEW: drafted wording; name the metric if you can share it -->
 
 ## **Senior Product Designer (sole designer) at Boardable**
 
@@ -50,7 +50,7 @@ Aug 2024 - Jun 2025
 
 Jan 2022 - Aug 2024
 
-* UX Lead on a 5-person team that reimagined Cisco’s legacy security suite as the unified XDR experience featured in Cisco’s RSA 2023 announcement. Shaped the clickable prototype and UX direction, and guided two designers on the team. Co-presented to Cisco’s EVP of Security & Collaboration. Nominated for a UX Award.
+* UX Lead on a 5-person team that reimagined Cisco’s legacy security suite as the unified XDR experience featured in Cisco’s RSA 2023 announcement; the redesign cut the core analyst workflow from 18+ steps to 3. Shaped the clickable prototype and UX direction, and guided two designers on the team. Co-presented to Cisco’s EVP of Security & Collaboration. Nominated for a UX Design Award.
 * Audited and provided recommendations on an e-commerce seller management experience.
 * Other notable clients included Google, Microsoft, and eBay.
 * Provided mentorship and project support to a junior designer.
@@ -73,7 +73,7 @@ Jul 2017 - Jun 2019
 
 Nov 2014 - Jul 2017
 
-* Reimagined a tool for visualizing and editing financial taxonomies. Worked with subject-matter experts and the Customer Success team to develop a novel visualization/navigation that users found more usable and more enjoyable. Awarded a US patent.
+* Reimagined a tool for visualizing and editing financial taxonomies. Worked with subject-matter experts and the Customer Success team to develop a novel visualization/navigation that led to a $42K standalone contract and a US patent.
 * Developed linked-inputs pattern to add flexibility and ease to flagship Budgeting product.
 * Worked with the data science team to improve data-visualization experience and concept a budget projection tool.
 * Concepted and launched an OpenGov Network experience to allow local governments to explore profiles of similar governments.
@@ -84,7 +84,7 @@ Apr 2012 - Nov 2014
 
 * Concepted and shipped an admin experience that allowed organizations to track and restrict file sharing activity, meeting critical security needs, and helping establish Hightail as an enterprise-level product.
 * Implemented SAML configuration in Admin experience, a key sales requirement.
-* Advocated for and redesigned a file-request experience. Analyzed user content and improved user experience in a data-driven process.
+* Advocated for reviving Uplink, Hightail’s file-request experience, and redesigned it using analysis of user content; it added 8,000 users and 45,000 file sends in its first 3 months.
 
 ## **UX Designer at Tata Consultancy Services**
 
@@ -125,7 +125,7 @@ Minor in Computer Science
 # NOTABLE ACCOMPLISHMENTS
 
 * Awarded patent <!-- TODO: US20170270697A1 is the published application (A1); add the granted patent number (B1/B2) if you want it cited. --> for a hierarchical information visualizer as part of product reimagining at OpenGov.
-* Nominated for UX Award as part of Cisco XDR project.
+* Nominated for a UX Design Award as part of Cisco XDR project.
 * XDR work was featured in Cisco’s 2023 RSA announcement.
 
 # SKILLS & KEYWORDS
