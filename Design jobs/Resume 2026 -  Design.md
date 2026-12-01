@@ -12,9 +12,9 @@ Denver, CO
 
 # SUMMARY
 
-* Product designer and builder with 15 years of experience turning complex use-cases into intuitive products, including 0→1 launches and most recently genAI experiences at Google.
+* Product designer and builder with 15 years of experience turning complex use cases into intuitive products, including 0→1 launches and most recently genAI experiences at Google.
 * Full-stack, end-to-end designer: research, flows & interaction, information architecture, design systems, and working coded prototypes (React, Claude Code) used to validate ideas and win buy-in.
-* Primary designer on PM–design–engineering product teams at Hightail, OpenGov, BuildingConnected, Autodesk and Boardable, from enterprise SaaS products to platform-level, cross-division work at Autodesk.
+* Brings fragmented products together at the platform level: unified sign-up and sign-in across Autodesk and BuildingConnected, a navigation model that grew Boardable from one product to a multi-product platform, and Cisco’s legacy security suite reimagined as unified XDR. <!-- REVIEW: drafted wording -->
 * Partners directly with executives and product, engineering and research leads to define new products. Patent co-inventor; HCI master’s (University of Michigan).
 
 # WORK EXPERIENCE
@@ -40,10 +40,10 @@ Jan 2026 - Aug 2026
 
 Aug 2024 - Jun 2025
 
-* Owned design across Boardable’s entire product suite as the company’s only designer, from roadmap shaping with the CPO through shipped UI.
+* Owned design across Boardable’s entire product suite, from roadmap shaping with the CPO through shipped UI.
 * Partnered with the CPO to define and ship Surveys, a 0→1 product that increased contract values.
-* Designed and shipped Public Ed Sites in a two-week sprint in order to capture a new customer segment that was left without a solution by a discontinued competitor product.
-* Designed a live in-meeting AI assistant: a panel that keeps a real-time transcript and lets attendees ask questions about the meeting as it happens. Also designed AI-generated meeting minutes.
+* Designed and shipped Public Ed Sites in a two-week sprint, capturing customers stranded by a competitor’s discontinued product.
+* Designed a live in-meeting AI assistant (a panel that keeps a real-time transcript and lets attendees ask questions about the meeting as it happens) and AI-generated meeting minutes.
 * Introduced a navigation model that let Boardable grow from one product to a multi-product platform.
 
 ## **UX Lead at DesignMap**
@@ -59,7 +59,7 @@ Jan 2022 - Aug 2024
 
 Jun 2019 - Jan 2022
 
-* Led a multi-disciplinary team to integrate BuildingConnected with Autodesk’s unified authentication platform. Combined multiple sign-up/sign-in flows into a single unified experience for new and legacy users. 80% of users now sign-in with Autodesk-ID, with no significant drop-off.
+* Drove a cross-functional effort to integrate BuildingConnected with Autodesk’s unified authentication platform. Combined multiple sign-up/sign-in flows into a single unified experience for new and legacy users. 80% of users moved to Autodesk ID with no significant drop-off.
 * Led an initiative to evaluate paths to full platform-product unification; presented findings to product group leaders and the division’s full design and research org. Identified how conflicting business models were blocking unification and how better models could improve down-market utilization.
 
 ## **Product Designer at BuildingConnected**
@@ -67,7 +67,7 @@ Jun 2019 - Jan 2022
 Jul 2017 - Jun 2019
 
 * Developed a grouping experience for RFPs to help subcontractors track related jobs, a major customer pain point and a first for the construction-tech industry.
-* Operationalized a style guide by building a Sketch component library and working with engineers to develop new front-end components. Improved color-palette accessibility. Evangelized to Design and Engineering teams.
+* Operationalized a style guide by building a Sketch component library and working with engineers to develop new front-end components, and evangelized it to Design and Engineering teams. Improved color-palette accessibility.
 
 ## **Product Designer at OpenGov**
 
@@ -75,15 +75,15 @@ Nov 2014 - Jul 2017
 
 * Reimagined a tool for visualizing and editing financial taxonomies. Worked with subject-matter experts and the Customer Success team to develop a novel visualization/navigation that led to a $42K standalone contract and a US patent.
 * Developed linked-inputs pattern to add flexibility and ease to flagship Budgeting product.
-* Worked with the data science team to improve data-visualization experience and concept a budget projection tool.
-* Concepted and launched an OpenGov Network experience to allow local governments to explore profiles of similar governments.
+* Worked with the data science team to improve data-visualization experience and develop concepts for a budget projection tool.
+* Conceived and launched an OpenGov Network experience to allow local governments to explore profiles of similar governments.
 
 ## **Product Designer at Hightail** (formerly YouSendIt)
 
 Apr 2012 - Nov 2014
 
-* Concepted and shipped an admin experience that allowed organizations to track and restrict file sharing activity, meeting critical security needs, and helping establish Hightail as an enterprise-level product.
-* Implemented SAML configuration in Admin experience, a key sales requirement.
+* Defined and shipped an admin experience that allowed organizations to track and restrict file sharing activity, meeting critical security needs and helping establish Hightail as an enterprise-level product.
+* Designed SAML configuration in the Admin experience, a key sales requirement.
 * Advocated for reviving Uplink, Hightail’s file-request experience, and redesigned it using analysis of user content; it added 8,000 users and 45,000 file sends in its first 3 months.
 
 ## **UX Designer at Tata Consultancy Services**
@@ -138,6 +138,6 @@ Minor in Computer Science
 
 **Leadership:** Cross-functional collaboration, stakeholder management, influence without authority, executive presentation, workshop facilitation, design mentorship
 
-**AI and emerging tools:** AI product design (features), context and memory design, prompt engineering for design, AI-assisted prototyping (Figma Make, Replit), design-to-code automation
+**AI and emerging tools:** AI product design, context and memory design, prompt engineering for design, AI-assisted prototyping (Figma Make, Replit), design-to-code automation
 
 **Technical:** HTML/CSS, React/JavaScript, SQL, Cursor, Claude Code, Antigravity
