@@ -11,9 +11,11 @@ Denver, CO
 
 # SUMMARY
 
-* Product designer and builder with 15 years of experience turning ambiguous, emerging technology into 0→1 products, most recently genAI experiences at Google.
+* Product designer and builder with 15 years of experience turning ambiguous, emerging technology into 0-to-1 products, most recently genAI experiences at Google.
 
 * Designs AI and conversational experiences end to end: interaction models, information architecture and working coded prototypes (React, Claude Code, Antigravity) used to validate ideas and win buy-in.
+
+* Primary designer on PM–design–engineering product teams at Hightail, OpenGov, BuildingConnected, Autodesk and Boardable, from enterprise SaaS products to platform-level, cross-division work at Autodesk.
 
 * Partners directly with executives and product, engineering and research leads to define new products. Patent co-inventor; HCI master’s (University of Michigan).
 
@@ -23,11 +25,9 @@ Denver, CO
 
 Sep 2026 - Present
 
-* Building an AI-prototyping kit that helps design teams get consistent, on-brand output from AI coding tools, to sharpen skills between full-time roles.
+* Building an AI-prototyping kit that helps design teams get consistent output from AI coding tools, to sharpen skills between full-time roles.
 
 * Validating the concept with feedback from design leaders and an industry expert.
-
-* Designing a brand and building a marketing site.
 
 ## **UX Designer II (contract) at Google**
 
@@ -45,9 +45,9 @@ Jan 2026 - Aug 2026
 
 Aug 2024 - Jun 2025
 
-* Owned design across Boardable’s entire product suite as the company’s only designer, from roadmap shaping with the CPO through shipped UI.
+* Owned design across Boardable’s entire product suite as the company’s only designer, from early concepts through shipped UI.
 
-* Partnered with the CPO to define and ship Surveys, a 0→1 product that increased contract values.
+* Partnered with the CPO to define and ship Surveys, a 0-to-1 product that increased contract values.
 
 * Designed and shipped Public Ed Sites in a two-week sprint in order to capture a new customer segment that was left without a solution by a discontinued competitor product.
 
@@ -59,7 +59,7 @@ Aug 2024 - Jun 2025
 
 Jan 2022 - Aug 2024
 
-* UX Lead on a 5-person team that reimagined Cisco’s legacy security suite as the unified XDR experience featured in Cisco’s RSA 2023 announcement. Shaped the clickable prototype and UX direction, and guided two designers on the team. Co-presented to Cisco’s EVP of Security & Collaboration. Nominated for a UX Award.
+* UX Lead on a 5-person team that reimagined Cisco’s legacy security suite as the unified XDR experience featured in Cisco’s RSA 2023 announcement. Shaped the primary flow and UX direction, guided two designers, and co-presented to Cisco’s EVP of Security & Collaboration. Nominated for a UX Award.
 
 * Audited and provided recommendations on an e-commerce seller management experience.
 
@@ -71,23 +71,29 @@ Jan 2022 - Aug 2024
 
 Jun 2019 - Jan 2022
 
-* Led a multi-disciplinary team to integrate BuildingConnected with Autodesk’s unified authentication platform. Combined multiple sign-up/sign-in flows into a single unified experience for new and legacy users. 80% of users now sign-in with Autodesk-ID, with no significant drop-off.
+* Primary designer for BC Pro, the general contractor product; later did platform-level UX architecture work with product and engineering teams across Autodesk divisions. Led cross-functional projects and took part in roadmap planning.
 
-* Led an initiative to evaluate paths to full platform-product unification; presented findings to product group leaders and the division’s full design and research org. Identified how conflicting business models were blocking unification and how better models could improve down-market utilization.
+* Led a multi-disciplinary team to launch Autodesk–BuildingConnected Single Sign-On, integrating BuildingConnected with Autodesk’s unified authentication platform. Combined multiple sign-up/sign-in flows into a single unified experience for new and legacy users. 80% of users now sign-in with Autodesk-ID, with no significant drop-off.
+
+* Led the cross-team Unification project to evaluate paths to full platform-product unification; presented findings to product group leaders and the division’s full design and research org. Identified how conflicting business models were blocking unification and how better models could improve down-market utilization.
 
 ## **Product Designer at BuildingConnected**
 
 Jul 2017 - Jun 2019
 
+* Primary designer for a Bid Board (subcontractor) product team; led cross-functional projects and took part in roadmap planning.
+
 * Developed a grouping experience for RFPs to help subcontractors track related jobs, a major customer pain point and a first for the construction-tech industry.
 
-* Operationalized a style guide by building a Sketch component library and working with engineers to develop new front-end components. Improved color-palette accessibility. Evangelized to Design and Engineering teams.
+* Operationalized a style guide by building a Sketch component library and working with engineers on new front-end components, work that led BuildingConnected to form a dedicated Front-end product team. Served as that team’s primary designer, leading front-end and internationalization efforts. Improved color-palette accessibility.
 
 ## **Product Designer at OpenGov**
 
 Nov 2014 - Jul 2017
 
-* Reimagined a tool for visualizing and editing financial taxonomies. Worked with subject-matter experts and the Customer Success team to develop a novel visualization/navigation that users found more usable and more enjoyable. Awarded a US patent.
+* Primary designer for the Data Manager and later Budget product teams, working in a PM–design–engineering trio; also supported the Comparisons team.
+
+* Reimagined and launched Chart of Accounts Manager, a tool for visualizing and editing financial taxonomies. Worked with subject-matter experts and the Customer Success team to develop a novel visualization/navigation that users found more usable and more enjoyable. Awarded a US patent.
 
 * Developed linked-inputs pattern to add flexibility and ease to flagship Budgeting product.
 
@@ -99,7 +105,9 @@ Nov 2014 - Jul 2017
 
 Apr 2012 - Nov 2014
 
-* Concepted and shipped an admin experience that allowed organizations to track and restrict file sharing activity, meeting critical security needs, and helping establish Hightail as an enterprise-level product.
+* Primary designer for the Enterprise products team, working in a PM–design–engineering trio; also launched Hightail Uplink.
+
+* Concepted and shipped Enterprise Admin, an admin experience that allowed organizations to track and restrict file sharing activity, meeting critical security needs, and helping establish Hightail as an enterprise-level product.
 
 * Implemented SAML configuration in Admin experience, a key sales requirement.
 
@@ -155,7 +163,7 @@ Minor in Computer Science
 
 **Research & validation:** User research and interviewing, usability testing, generative and evaluative research, contextual inquiry, diary studies, survey design, A/B and multivariate testing, journey mapping, service blueprints, heuristic evaluation, voice-of-customer (VoC) analysis
 
-**Process & strategy:** 0-to-1 and end-to-end product design, MVP development and feature phasing, double diamond process, LUMA method, jobs-to-be-done (JTBD), design sprints, Agile, product vision and roadmap, UX metrics instrumentation, OKRs, go-to-market (GTM) collaboration
+**Process & strategy:** 0-to-1 and end-to-end product design, MVP development and feature phasing, double diamond process, LUMA method, jobs-to-be-done (JTBD), design sprints, Agile, product vision, roadmap planning, UX metrics instrumentation, OKRs, go-to-market (GTM) collaboration
 
 **Leadership:** Cross-functional collaboration, stakeholder management, influence without authority, executive presentation, workshop facilitation, design mentorship
 
