@@ -30,7 +30,7 @@ Sep 2026 - Present
 
 Jan 2026 - Aug 2026
 
-(Contract via Magnit Global)
+(Contract via Magnit Global; L5-equivalent)
 
 * Built an AI prototyping kit (design tokens, design-system primitives, and model skills) that improved the fidelity and consistency of Gemini-generated prototypes; piloted it with designers on the merchant team.
 * Prototyped core genAI flows for Business Home, Google’s next-gen merchant experience, in 8 weeks (summer 2026).
@@ -124,7 +124,7 @@ Minor in Computer Science
 
 # NOTABLE ACCOMPLISHMENTS
 
-* Awarded patent (US20170270697A1) for a hierarchical information visualizer as part of product reimagining at OpenGov.
+* Awarded patent <!-- TODO: US20170270697A1 is the published application (A1); add the granted patent number (B1/B2) if you want it cited. --> for a hierarchical information visualizer as part of product reimagining at OpenGov.
 * Nominated for UX Award as part of Cisco XDR project.
 * XDR work was featured in Cisco’s 2023 RSA announcement.
 
