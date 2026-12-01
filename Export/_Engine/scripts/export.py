@@ -8,7 +8,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import tempfile
-from theme import build_reference
+from theme import build_reference, finalize_docx
 
 ENGINE = Path(__file__).resolve().parents[1]
 ROOT = ENGINE.parent.parent
@@ -42,7 +42,10 @@ for source in sources:
         docx = temp / source.with_suffix('.docx').name
         # Keep stdout to the published paths. Pandoc and LibreOffice must not write there;
         # the publish workflow commits exactly the lines this script prints.
-        subprocess.run([pandoc, str(source), '--reference-doc', str(reference), '-o', str(docx)], check=True, stdout=subprocess.DEVNULL)
+        # Name the reader explicitly so YAML front matter is always parsed as metadata
+        # (title, subtitle, lang) and never printed, whatever the file extension or Pandoc defaults.
+        subprocess.run([pandoc, '--from', 'markdown+yaml_metadata_block', str(source), '--reference-doc', str(reference), '-o', str(docx)], check=True, stdout=subprocess.DEVNULL)
+        finalize_docx(docx, ENGINE / 'styles/theme.json')
         subprocess.run([soffice, '-env:UserInstallation=' + (temp / 'lo-profile').as_uri(), '--headless', '--convert-to', 'pdf:writer_pdf_Export', '--outdir', str(temp), str(docx)], check=True, stdout=subprocess.DEVNULL)
         pdf = docx.with_suffix('.pdf')
         if not pdf.exists() or pdf.stat().st_size == 0:

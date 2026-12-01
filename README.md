@@ -45,7 +45,7 @@ That link is a direct file URL a visitor can open or download. It keeps working 
 - `Export/_Engine/styles/theme.json`: editable fonts, colors, spacing, and page setup. Kept separate from supporting reference materials.
 - Git tracks the editing history of each Markdown version.
 
-Markdown conventions: YAML `title` for your name, `#` for section headings, `##` for job or school headings, `*` for bullets, and normal Markdown links and bold text. Blank lines separate paragraphs; extra blank lines do not add export spacing.
+Markdown conventions: YAML `title` for your name, optional YAML `subtitle` for the headline under it, `#` for section headings, `##` for job or school headings, `*` for bullets, and normal Markdown links and bold text. Blank lines separate paragraphs; extra blank lines do not add export spacing.
 
 ## Styling
 
@@ -53,11 +53,14 @@ Edit `Export/_Engine/styles/theme.json` in any text editor, save it, then rerun 
 
 - `body`: default font, size, color, line spacing, and paragraph spacing.
 - `title`: your name.
+- `subtitle`: the headline line under your name (YAML `subtitle`).
 - `section_heading`: `#` headings (currently red `#CC0000`).
 - `job_heading`: `##` job and school headings.
-- `bullets`: bullet paragraph text and spacing.
+- `bullets`: bullet paragraph text and spacing. Bullet glyphs use the `body` font, so PDF text extraction yields a standard `•`.
 - `links`: hyperlink color and underline.
 - `page`: page dimensions and margins in inches.
+
+The exporter always reads the YAML front matter as metadata and stops with an error if the name is not the Title paragraph or front-matter text appears in the body.
 
 All text groups inherit unspecified properties from `body`. Sizes and paragraph spacing use points; `line_spacing` is a multiplier (e.g. `1.15`). Colors are six-digit hex strings such as `"#CC0000"`. Set `bold` to `true` or `false`. JSON does not allow comments or trailing commas.
 

@@ -51,6 +51,34 @@ def apply(style, values):
     set_element(paragraph, 'keepNext', val=int(values.get('keep_with_next', False)))
     set_element(paragraph, 'pageBreakBefore', val=0)
 
+def finalize_docx(path, theme_path):
+    """Pin bullet glyphs to the body font and confirm the YAML title became the Title paragraph."""
+    font = json.loads(theme_path.read_text())['body']['font']
+    with ZipFile(path) as archive:
+        files = {name: archive.read(name) for name in archive.namelist()}
+    # Pandoc writes a plain U+2022 bullet with no font. LibreOffice then draws it from
+    # OpenSymbol, which puts private-use U+F0B7 in the PDF text layer and confuses ATS parsers.
+    numbering = ET.fromstring(files['word/numbering.xml'])
+    for level in numbering.iter(tag('lvl')):
+        fmt = level.find(tag('numFmt'))
+        if fmt is not None and fmt.get(tag('val')) == 'bullet':
+            set_element(properties(level, 'rPr'), 'rFonts', ascii=font, hAnsi=font, cs=font, hint='default')
+    files['word/numbering.xml'] = ET.tostring(numbering, encoding='utf-8', xml_declaration=True)
+    # Fail loudly if front matter was printed as body text instead of read as metadata.
+    paragraphs = ET.fromstring(files['word/document.xml']).iter(tag('p'))
+    texts = []
+    for paragraph in paragraphs:
+        style = paragraph.find(f'{tag("pPr")}/{tag("pStyle")}')
+        texts.append((style.get(tag('val')) if style is not None else None, ''.join(t.text or '' for t in paragraph.iter(tag('t')))))
+    if not texts or texts[0][0] != 'Title':
+        raise RuntimeError('Resume must start with a YAML title; the name did not render as the Title style')
+    leaked = [text for _, text in texts if re.match(r'\s*(title|subtitle|lang)\s*:', text)]
+    if leaked:
+        raise RuntimeError(f'YAML front matter leaked into the document body: {leaked[0]!r}')
+    with ZipFile(path, 'w') as archive:
+        for name, content in files.items():
+            archive.writestr(name, content)
+
 def build_reference(pandoc, theme_path, output):
     theme = json.loads(theme_path.read_text())
     base = subprocess.check_output([pandoc, '--print-default-data-file=reference.docx'])
@@ -68,10 +96,10 @@ def build_reference(pandoc, theme_path, output):
     files['word/fontTable.xml'] = ET.tostring(fonts, encoding='utf-8', xml_declaration=True)
     styles = ET.fromstring(files['word/styles.xml'])
     by_id = {s.get(tag('styleId')): s for s in styles.findall(tag('style'))}
-    groups = {'Normal': {}, 'BodyText': {}, 'FirstParagraph': {}, 'Title': theme['title'], 'Heading1': theme['section_heading'], 'Heading2': theme['job_heading'], 'Compact': theme['bullets']}
+    groups = {'Normal': {}, 'BodyText': {}, 'FirstParagraph': {}, 'Title': theme['title'], 'Subtitle': theme.get('subtitle', {}), 'Heading1': theme['section_heading'], 'Heading2': theme['job_heading'], 'Compact': theme['bullets']}
     for name, overrides in groups.items():
         values = dict(theme['body'], **overrides)
-        values['keep_with_next'] = name in ('Title', 'Heading1', 'Heading2')
+        values['keep_with_next'] = name in ('Title', 'Subtitle', 'Heading1', 'Heading2')
         apply(by_id[name], values)
     hyperlink = properties(by_id['Hyperlink'], 'rPr')
     color = theme['links']['color'].lstrip('#')

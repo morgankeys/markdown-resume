@@ -23,6 +23,13 @@
     "space_before_pt": 0,
     "space_after_pt": 3
   },
+  "subtitle": {
+    "size_pt": 13,
+    "color": "#434343",
+    "bold": false,
+    "space_before_pt": 0,
+    "space_after_pt": 6
+  },
   "section_heading": {
     "size_pt": 10,
     "color": "#CC0000",
