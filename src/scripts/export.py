@@ -110,9 +110,10 @@ for source in sources:
         profile_fonts = temp / 'lo-profile' / 'user' / 'fonts'
         profile_fonts.mkdir(parents=True)
         # This machine's installed copies of the theme fonts go there too: they are only used to
-        # build the PDF locally and never enter the repository.
+        # build the PDF locally and never enter the repository. Copy only the contents: macOS
+        # system fonts carry protected file flags that can't be set on the copy.
         for font in system_font_files(theme_fonts()) + list((ENGINE / 'styles/fonts').glob('*.[ot]tf')):
-            shutil.copy2(font, profile_fonts / font.name)
+            shutil.copyfile(font, profile_fonts / font.name)
         subprocess.run([soffice, '-env:UserInstallation=' + (temp / 'lo-profile').as_uri(), '--headless', '--convert-to', 'pdf:writer_pdf_Export', '--outdir', str(temp), str(docx)], check=True, stdout=subprocess.DEVNULL)
         pdf = docx.with_suffix('.pdf')
         if not pdf.exists() or pdf.stat().st_size == 0:
