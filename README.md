@@ -41,7 +41,7 @@ make -f src/Makefile publish SOURCE=design
 
 This does a normal export and also copies the files to `Published/<Resume>/`, where `<Resume>` is the Markdown filename with a capital first letter (`design.md` publishes to `Published/Design/`). Same-named files there are replaced. Check the PDF, then commit and push `Published/` to `main`.
 
-Publish from a machine where LibreOffice can see Arial and Arial Black. The repo doesn't include them, because their licenses don't allow redistribution. The export warns if LibreOffice used a substitute font; don't publish a PDF that printed that warning. The faces are subset into the PDF, so the published file doesn't depend on the viewer's fonts.
+Publish from a machine that has Arial and Arial Black installed (macOS includes both). The repo doesn't include them, because their licenses don't allow redistribution. The export finds this machine's installed copies in the usual font folders and hands them to LibreOffice for that run, because some LibreOffice builds, such as the one bundled with Codex, don't see system fonts and otherwise substitute Liberation Sans and Linux Libertine. If a theme font still can't be found, the export warns, and `publish` saves only the preview in `Export/`, leaves `Published/` unchanged and exits with an error. The faces are subset into the PDF, so the published file doesn't depend on the viewer's fonts.
 
 The portfolio site should link to the published PDF on `main`. The repository is public, so this direct file URL serves whatever was last published there:
 
