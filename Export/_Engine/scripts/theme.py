@@ -102,6 +102,18 @@ def build_reference(pandoc, theme_path, output):
     # Do not embed Arial Black here. Pandoc copies the embed relationship into the
     # exported document and drops the font file, and LibreOffice then refuses to open it.
     # export.py loads styles/fonts/ into LibreOffice's profile, which subsets it into the PDF instead.
+    # Pandoc's template points document defaults and unused styles at theme fonts (Aptos in
+    # Pandoc 3.9, Calibri/Cambria before). Pages then reports them missing. Use the body font.
+    theme_xml = files['word/theme/theme1.xml'].decode('utf-8')
+    replaced = set()
+    def body_font(match):
+        replaced.add(match.group(2))
+        return f'{match.group(1)}<a:latin typeface="{theme["body"]["font"]}"/>'
+    theme_xml = re.sub(r'(<a:(?:major|minor)Font>\s*)<a:latin typeface="([^"]*)"[^>]*/>', body_font, theme_xml)
+    files['word/theme/theme1.xml'] = theme_xml.encode('utf-8')
+    for font in list(fonts):
+        if font.get(tag('name')) in replaced - {theme['body']['font']}:
+            fonts.remove(font)
     files['word/fontTable.xml'] = ET.tostring(fonts, encoding='utf-8', xml_declaration=True)
     styles = ET.fromstring(files['word/styles.xml'])
     by_id = {s.get(tag('styleId')): s for s in styles.findall(tag('style'))}
