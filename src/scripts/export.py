@@ -46,7 +46,7 @@ def warn_substituted_fonts(pdf):
     for font in sorted(wanted - found):
         print(f'Warning: {font} is not installed where LibreOffice can see it; the PDF used a substitute font.', file=sys.stderr)
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument('source', nargs='?', help='Markdown path relative to the repository')
+parser.add_argument('source', nargs='?', help='Resume name in src/resumes/, e.g. design for design.md (default: all)')
 parser.add_argument('--publish', action='store_true', help='Also copy the finished files to the tracked Published/<Resume>/ folder, replacing what is there')
 args = parser.parse_args()
 pandoc = shutil.which('pandoc')
@@ -54,14 +54,16 @@ bundled = Path.home() / '.cache/codex-runtimes/codex-primary-runtime/dependencie
 soffice = os.environ.get('SOFFICE') or (str(bundled) if bundled.exists() else shutil.which('soffice'))
 if not pandoc or not soffice:
     parser.exit(1, 'Requires Pandoc and LibreOffice. See README.md for setup.\n')
-sources = [ROOT / args.source] if args.source else sorted(RESUMES.glob('*.md'))
+# Accept 'design', 'design.md' or 'src/resumes/design.md'; resumes only ever live in src/resumes/.
+sources = [RESUMES / f'{Path(args.source).stem}.md'] if args.source else sorted(RESUMES.glob('*.md'))
 if not sources:
     parser.exit(1, 'No resume Markdown files found.\n')
 timestamp = datetime.now(ZoneInfo('America/Denver')).strftime('%Y-%m-%d_%H-%M-%S-%f')
 for source in sources:
     source = source.resolve()
-    if not source.is_file() or source.suffix.lower() != '.md' or source.parent != RESUMES:
-        parser.exit(1, f'Choose a Markdown resume directly inside src/resumes/: {source}\n')
+    if not source.is_file():
+        available = ', '.join(p.stem for p in sorted(RESUMES.glob('*.md'))) or 'none'
+        parser.exit(1, f'No resume named {source.stem!r} in src/resumes/. Available: {available}\n')
     name = output_name(source)
     # Everything under Export/ is ignored: a timestamped history of previews.
     record = ROOT / 'Export' / source.stem / f'{name} - {timestamp}'

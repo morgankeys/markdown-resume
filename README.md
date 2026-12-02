@@ -22,10 +22,10 @@ make -f src/Makefile export
 Export one resume:
 
 ```sh
-make -f src/Makefile export SOURCE=src/resumes/design.md
+make -f src/Makefile export SOURCE=design
 ```
 
-Or run `python3 src/scripts/export.py src/resumes/design.md` directly. The script resolves paths from its own location, so it also works from another directory when given the full script path. Source arguments are always relative to the repository root and must be directly inside `src/resumes/`.
+`SOURCE` is the resume's name in `src/resumes/` without `.md`, so `design` exports `src/resumes/design.md`. Leave it out to export every resume. Or run `python3 src/scripts/export.py design` directly; the script resolves paths from its own location, so it works from any directory.
 
 Exported files are named from the YAML `output-filename` in the resume's front matter (for `design.md`, `mkeys resume 2026`), or from the Markdown filename if that key is missing. Each run writes every resume to a timestamped folder, `Export/<resume>/<output name> - <timestamp>/`, only after both the Word file and the PDF have been generated successfully. For example `Export/design/mkeys resume 2026 - 2026-12-02_11-30-00-123456/`. Timestamps use America/Denver time and include microseconds to distinguish quick repeat runs. All resumes exported in one run share the same timestamp. Earlier generations are never overwritten.
 
@@ -36,7 +36,7 @@ All of `Export/` is ignored, so a preview export leaves `git status` clean.
 Nothing publishes automatically. When you decide a version should go public, run:
 
 ```sh
-make -f src/Makefile publish SOURCE=src/resumes/design.md
+make -f src/Makefile publish SOURCE=design
 ```
 
 This does a normal export and also copies the files to `Published/<Resume>/`, where `<Resume>` is the Markdown filename with a capital first letter (`design.md` publishes to `Published/Design/`). Same-named files there are replaced. Check the PDF, then commit and push `Published/` to `main`.
