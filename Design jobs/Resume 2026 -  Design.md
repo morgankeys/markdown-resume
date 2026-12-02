@@ -23,7 +23,7 @@ Denver, CO
 Sep 2026 - Present
 
 * Building AI-driven development tools to enable higher-fidelity, more design-centric prototyping for designers and product teams.
-* Sharing tools publicly on GitHub; used them to rebuild my portfolio site and other experiements.
+* Sharing tools publicly on GitHub; used them to rebuild my portfolio site and other experiments.
 
 &nbsp;
 
@@ -35,7 +35,7 @@ Jan 2026 - Aug 2026
 
 * Built an AI prototyping kit (design tokens, design-system primitives, and model skills) that improved the fidelity and consistency of Gemini-generated prototypes; piloted it with designers on the merchant team.
 * Prototyped core genAI flows for Business Home, Google's next-gen merchant experience, in 8 weeks (summer 2026).
-* Led discovery for genAI features in Google Merchant Center, and designed emails and in-product prompts aimed at changing merchant behavior and moving key metrics.
+* Led discovery for genAI features in Google Merchant Center and designed emails and in-product prompts aimed at changing merchant behavior and moving key metrics.
 
 &nbsp;
 
@@ -67,7 +67,7 @@ Jan 2022 - Aug 2024
 
 Jun 2019 - Jan 2022
 
-* Primary designer for the BC Pro (General contractor) product team. Worked closely with PM to shape product vision and roadmap.
+* Primary designer for the BC Pro (general contractor) product team. Worked closely with PM to shape product vision and roadmap.
 * Drove a cross-functional effort to integrate BuildingConnected with Autodesk's unified authentication platform. Combined multiple sign-up/sign-in flows into a single unified experience for new and legacy users. 80% of users moved to Autodesk ID with no significant drop-off.
 * Led an initiative to evaluate paths to full platform-product unification; presented findings to product group leaders and the division's full design and research org. Identified how conflicting business models were blocking unification and how better models could improve down-market utilization.
 
@@ -78,7 +78,7 @@ Jun 2019 - Jan 2022
 Jul 2017 - Jun 2019
 
 * Primary and founding designer for the Front-End team, focused on design systems and internationalization.
-* Built a Sketch component library and worked with engineers to develop new front-end components and evangelized it to Design and Engineering teams. Improved color-palette accessibility. This work inspired the creation of the Front-End team.
+* Built a Sketch component library and worked with engineers to develop new front-end components, and evangelized the library to Design and Engineering teams. Improved color-palette accessibility. This work inspired the creation of the Front-End team.
 * Developed a grouping experience for the Bid Board product to help subcontractors track related jobs, a major customer pain point and a first for the construction-tech industry.
 
 &nbsp;
@@ -87,7 +87,7 @@ Jul 2017 - Jun 2019
 
 Nov 2014 - Jul 2017
 
-* Primary designer for the Data Manager product team. Also, spent time as primary for the Budgeting product team.
+* Primary designer for the Data Manager product team. Also spent time as primary designer for the Budgeting product team.
 * Reimagined a tool for visualizing and editing financial taxonomies. Worked with subject-matter experts and the Customer Success team to develop a novel visualization/navigation that led to a $42K standalone contract and a US patent.
 * Worked with the data science team to improve data-visualization experience and develop concepts for a budget projection tool.
 * Conceived and launched an OpenGov Network experience to allow local governments to explore profiles of similar governments.
@@ -99,9 +99,9 @@ Nov 2014 - Jul 2017
 Apr 2012 - Nov 2014
 
 * Primary designer for the Enterprise product team, as well as supporting other teams.
-* Defined and shipped an admin experience that allowed organizations to track and restrict file sharing activity, meeting critical security needs and helping establish Hightail as an enterprise-level product.
+* Defined and shipped an admin experience that allowed organizations to track and restrict file-sharing activity, meeting critical security needs and helping establish Hightail as an enterprise-level product.
 * Designed SAML configuration in the Admin experience, a key sales requirement.
-* Advocated for reviving Hightail's file-request experience, and redesigned it based on an analysis of user content; led to the launch of Hightail Uplink.
+* Advocated for reviving Hightail's file-request experience and redesigned it based on an analysis of user content, which led to the launch of Hightail Uplink.
 
 &nbsp;
 
