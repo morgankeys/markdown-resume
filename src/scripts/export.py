@@ -63,9 +63,8 @@ for source in sources:
     if not source.is_file() or source.suffix.lower() != '.md' or source.parent != RESUMES:
         parser.exit(1, f'Choose a Markdown resume directly inside src/resumes/: {source}\n')
     name = output_name(source)
-    # Everything under Export/ is ignored: a timestamped history plus a Latest copy for previewing.
+    # Everything under Export/ is ignored: a timestamped history of previews.
     record = ROOT / 'Export' / source.stem / f'{name} - {timestamp}'
-    latest = ROOT / 'Export' / 'Latest' / source.stem
     # The tracked public copy. Written only when asked, so publishing is always a deliberate step.
     published = ROOT / 'Published' / source.stem.title()
     # Build in isolation so stale PDFs cannot be mistaken for a successful export.
@@ -94,8 +93,7 @@ for source in sources:
         # Publish only completed generations. Never overwrite an earlier timestamped run.
         record.parent.mkdir(parents=True, exist_ok=True)
         record.mkdir(exist_ok=False)
-        latest.mkdir(parents=True, exist_ok=True)
-        targets = [record, latest] + ([published] if args.publish else [])
+        targets = [record] + ([published] if args.publish else [])
         if args.publish:
             published.mkdir(parents=True, exist_ok=True)
         for file in (docx, pdf):

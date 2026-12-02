@@ -1,4 +1,4 @@
-# Local exports (timestamped history and Export/Latest/ previews). Never committed.
+# Local exports (timestamped preview history). Never committed.
 # Public copies live in the tracked Published/ folder; see README "Publishing".
 /Export/
 __pycache__/
