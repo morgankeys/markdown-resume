@@ -1,6 +1,7 @@
 ---
 
 ## title: Morgan Keys
+
 subtitle: Senior / Staff Product Designer
 lang: en-US
 
@@ -24,7 +25,7 @@ Denver, CO
 Sep 2026 - Present
 
 * Building open-source AI prototyping tools that help designers produce higher-fidelity, on-system prototypes.
-* Sharing the kit publicly on GitHub ([github.com/morgankeys](https://github.com/morgankeys)); used it to rebuild the portfolio site [morgankeys.com](http://morgankeys.com). 
+* Sharing the kit publicly on GitHub ([github.com/morgankeys](https://github.com/morgankeys)); used it to rebuild the portfolio site [morgankeys.com](http://morgankeys.com).
 
 ## **UX Designer II (contract) at Google**
 
@@ -34,7 +35,7 @@ Jan 2026 - Aug 2026
 
 * Built an AI prototyping kit (design tokens, design-system primitives, and model skills) that improved the fidelity and consistency of Gemini-generated prototypes; piloted it with designers on the merchant team.
 * Prototyped core genAI flows for Business Home, Google’s next-gen merchant experience, in 8 weeks (summer 2026).
-* Led discovery for genAI features in Google Merchant Center, and designed emails and in-product prompts aimed at changing merchant behavior and moving key metrics. 
+* Led discovery for genAI features in Google Merchant Center, and designed emails and in-product prompts aimed at changing merchant behavior and moving key metrics.
 
 ## **Senior Product Designer (sole designer) at Boardable**
 
