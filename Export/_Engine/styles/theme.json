@@ -19,7 +19,7 @@
     "font": "Arial Black",
     "size_pt": 22,
     "color": "#434343",
-    "bold": true,
+    "bold": false,
     "space_before_pt": 0,
     "space_after_pt": 3
   },
