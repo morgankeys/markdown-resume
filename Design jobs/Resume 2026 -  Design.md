@@ -22,8 +22,8 @@ Denver, CO
 
 Sep 2026 - Present
 
-* Building open-source, AI-driven development tools to enable higher-fidelity, more design-centric prototyping for designers and product teams.
-* Sharing tools publicly on GitHub ([github.com/morgankeys](https://github.com/morgankeys)); used them to rebuild my portfolio site [morgankeys.com](http://morgankeys.com).
+* Building AI-driven development tools to enable higher-fidelity, more design-centric prototyping for designers and product teams.
+* Sharing tools publicly on GitHub; used them to rebuild my portfolio site and other experiements.
 
 &nbsp;
 
