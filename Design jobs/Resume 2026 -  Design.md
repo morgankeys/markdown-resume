@@ -113,6 +113,8 @@ Apr 2012 - Nov 2014
 
 **Human-Factors Engineering Intern, Intel (2010):** ran a user study on the internal home page for Intel's 80,000+ users, including a 340+ person survey/card sort and 25+ interviews.
 
+&nbsp;
+
 # EDUCATION
 
 ## **University of Michigan, School of Information**
@@ -123,6 +125,8 @@ Master of Science in Information
 
 Specializing in Human-Computer Interaction
 
+&nbsp;
+
 ## **Pacific Lutheran University**
 
 Sep 2002 - May 2007
@@ -130,6 +134,8 @@ Sep 2002 - May 2007
 Dual degree: Bachelor of Science in Mathematics, Bachelor of Arts in English, Creative Writing
 
 Minor in Computer Science
+
+&nbsp;
 
 # SKILLS & KEYWORDS
 
