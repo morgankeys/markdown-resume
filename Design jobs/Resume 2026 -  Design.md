@@ -25,6 +25,8 @@ Sep 2026 - Present
 * Building open-source AI prototyping tools that help designers produce higher-fidelity, on-system prototypes.
 * Sharing the kit publicly on GitHub ([github.com/morgankeys](https://github.com/morgankeys)); used it to rebuild the portfolio site [morgankeys.com](http://morgankeys.com).
 
+&nbsp;
+
 ## **UX Designer II (contract) at Google**
 
 Jan 2026 - Aug 2026
@@ -34,6 +36,8 @@ Jan 2026 - Aug 2026
 * Built an AI prototyping kit (design tokens, design-system primitives, and model skills) that improved the fidelity and consistency of Gemini-generated prototypes; piloted it with designers on the merchant team.
 * Prototyped core genAI flows for Business Home, Google's next-gen merchant experience, in 8 weeks (summer 2026).
 * Led discovery for genAI features in Google Merchant Center, and designed emails and in-product prompts aimed at changing merchant behavior and moving key metrics.
+
+&nbsp;
 
 ## **Senior Product Designer (sole designer) at Boardable**
 
@@ -45,6 +49,8 @@ Aug 2024 - Jun 2025
 * Designed a live in-meeting AI assistant (a panel that keeps a real-time transcript and lets attendees ask questions about the meeting as it happens) and AI-generated meeting minutes.
 * Introduced a navigation model that let Boardable grow from one product to a multi-product platform.
 
+&nbsp;
+
 ## **UX Lead at DesignMap**
 
 Jan 2022 - Aug 2024
@@ -55,6 +61,8 @@ Jan 2022 - Aug 2024
 * Researched design methodology for Google's Area 120 organization, providing a roadmap and recommendations for how teams could produce more inclusive and accessible products.
 * Provided mentorship and project support to other designers.
 
+&nbsp;
+
 ## **Senior User Experience Designer at Autodesk**
 
 Jun 2019 - Jan 2022
@@ -63,6 +71,8 @@ Jun 2019 - Jan 2022
 * Drove a cross-functional effort to integrate BuildingConnected with Autodesk's unified authentication platform. Combined multiple sign-up/sign-in flows into a single unified experience for new and legacy users. 80% of users moved to Autodesk ID with no significant drop-off.
 * Led an initiative to evaluate paths to full platform-product unification; presented findings to product group leaders and the division's full design and research org. Identified how conflicting business models were blocking unification and how better models could improve down-market utilization.
 
+&nbsp;
+
 ## **Product Designer at BuildingConnected**
 
 Jul 2017 - Jun 2019
@@ -70,6 +80,8 @@ Jul 2017 - Jun 2019
 * Primary and founding designer for the Front-End team, focused on design systems and internationalization.
 * Built a Sketch component library and worked with engineers to develop new front-end components and evangelized it to Design and Engineering teams. Improved color-palette accessibility. This work inspired the creation of the Front-End team.
 * Developed a grouping experience for the Bid Board product to help subcontractors track related jobs, a major customer pain point and a first for the construction-tech industry.
+
+&nbsp;
 
 ## **Product Designer at OpenGov**
 
@@ -80,6 +92,8 @@ Nov 2014 - Jul 2017
 * Worked with the data science team to improve data-visualization experience and develop concepts for a budget projection tool.
 * Conceived and launched an OpenGov Network experience to allow local governments to explore profiles of similar governments.
 
+&nbsp;
+
 ## **Product Designer at Hightail** (formerly YouSendIt)
 
 Apr 2012 - Nov 2014
@@ -89,13 +103,15 @@ Apr 2012 - Nov 2014
 * Designed SAML configuration in the Admin experience, a key sales requirement.
 * Advocated for reviving Hightail's file-request experience, and redesigned it based on an analysis of user content; led to the launch of Hightail Uplink.
 
-## **Earlier experience (2010–2012)**
+&nbsp;
 
-UX Designer, Tata Consultancy Services (2011–2012): adapted Qualcomm's dashboard-mounted compliance device for truck drivers into a smartphone app.
+### Earlier experience (2010–2012):
 
-User Researcher, University of Michigan School of Education (2010–2011): interviewed users and recommended improvements to a learning management system.
+**UX Designer, Tata Consultancy Services (2011–2012):** adapted Qualcomm's dashboard-mounted compliance device for truck drivers into a smartphone app.
 
-Human-Factors Engineering Intern, Intel (2010): ran a user study on the internal home page for Intel's 80,000+ users, including a 340+ person survey/card sort and 25+ interviews.
+**User Researcher, University of Michigan School of Education (2010–2011):** interviewed users and recommended improvements to a learning management system.
+
+**Human-Factors Engineering Intern, Intel (2010):** ran a user study on the internal home page for Intel's 80,000+ users, including a 340+ person survey/card sort and 25+ interviews.
 
 # EDUCATION
 

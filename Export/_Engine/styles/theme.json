@@ -34,15 +34,15 @@
     "size_pt": 10,
     "color": "#CC0000",
     "bold": true,
-    "space_before_pt": 16,
-    "space_after_pt": 4
+    "space_before_pt": 15,
+    "space_after_pt": 10
   },
   "job_heading": {
     "size_pt": 10.5,
     "color": "#434343",
     "bold": true,
-    "space_before_pt": 10,
-    "space_after_pt": 1
+    "space_before_pt": 0,
+    "space_after_pt": 2
   },
   "bullets": {
     "space_before_pt": 0,
