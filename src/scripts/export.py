@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export one resume or all role-folder resumes through Pandoc and LibreOffice."""
+"""Export one resume or every resume in src/resumes/ through Pandoc and LibreOffice."""
 import argparse
 from datetime import datetime
 import json
@@ -13,11 +13,24 @@ import subprocess
 import tempfile
 from theme import build_reference, finalize_docx
 
-ENGINE = Path(__file__).resolve().parents[1]
-ROOT = ENGINE.parent.parent
+ENGINE = Path(__file__).resolve().parents[1]  # src/
+ROOT = ENGINE.parent
+RESUMES = ENGINE / 'resumes'
+
+def output_name(source):
+    """Filename stem for the exports: YAML `output-filename` if the front matter sets it, else the source stem."""
+    match = re.match(r'---\s*\n(.*?)\n(?:---|\.\.\.)\s*\n', source.read_text(encoding='utf-8'), re.S)
+    if match:
+        found = re.search(r'^output-filename:\s*(.+?)\s*$', match.group(1), re.M)
+        if found:
+            name = found.group(1).strip('\'"').strip()
+            if not name or re.search(r'[/\\:*?"<>|]', name):
+                sys.exit(f'Invalid output-filename in {source.name}: {name!r}')
+            return name
+    return source.stem
 
 def warn_substituted_fonts(pdf):
-    """Tell the user (on stderr; stdout is the publish list) when LibreOffice swapped a theme font."""
+    """Tell the user (on stderr; stdout lists the written files) when LibreOffice swapped a theme font."""
     key = lambda name: re.sub('[^a-z0-9]', '', name.lower())
     theme = json.loads((ENGINE / 'styles/theme.json').read_text())
     wanted = {v['font'] for v in theme.values() if isinstance(v, dict) and 'font' in v}
@@ -34,37 +47,35 @@ def warn_substituted_fonts(pdf):
         print(f'Warning: {font} is not installed where LibreOffice can see it; the PDF used a substitute font.', file=sys.stderr)
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('source', nargs='?', help='Markdown path relative to the repository')
-parser.add_argument('--publish', action='store_true', help='Write the stable copy to the tracked Export/Latest/ (CI only); otherwise it goes to the ignored Export/Preview/')
+parser.add_argument('--publish', action='store_true', help='Also copy the finished files to the tracked Published/<Resume>/ folder, replacing what is there')
 args = parser.parse_args()
 pandoc = shutil.which('pandoc')
 bundled = Path.home() / '.cache/codex-runtimes/codex-primary-runtime/dependencies/native/libreoffice-headless/libreoffice/LibreOfficeDev.app/Contents/MacOS/soffice'
 soffice = os.environ.get('SOFFICE') or (str(bundled) if bundled.exists() else shutil.which('soffice'))
 if not pandoc or not soffice:
     parser.exit(1, 'Requires Pandoc and LibreOffice. See README.md for setup.\n')
-sources = [ROOT / args.source] if args.source else sorted(p for p in ROOT.glob('*/*.md') if p.parts[-2] not in {'Export', 'Reference', 'styles', 'scripts'})
+sources = [ROOT / args.source] if args.source else sorted(RESUMES.glob('*.md'))
 if not sources:
     parser.exit(1, 'No resume Markdown files found.\n')
 timestamp = datetime.now(ZoneInfo('America/Denver')).strftime('%Y-%m-%d_%H-%M-%S-%f')
 for source in sources:
     source = source.resolve()
-    if not source.is_file() or source.suffix.lower() != '.md' or not source.is_relative_to(ROOT):
-        parser.exit(1, f'Invalid resume source: {source}\n')
-    relative = source.relative_to(ROOT)
-    if relative.parts[0] in {'Export', 'Reference', 'styles', 'scripts'} or len(relative.parts) < 2:
-        parser.exit(1, 'Choose a resume inside a role folder.\n')
-    record = ROOT / 'Export' / relative.parent / f'{source.stem} - {timestamp}'
-    # Stable copy, overwritten every run; the timestamped folder is not. Export/Latest/ is the
-    # tracked path the portfolio site links to, so only the publish workflow writes there.
-    # Local runs use the ignored Export/Preview/ and leave the working tree clean.
-    latest = ROOT / 'Export' / ('Latest' if args.publish else 'Preview') / relative.parent
+    if not source.is_file() or source.suffix.lower() != '.md' or source.parent != RESUMES:
+        parser.exit(1, f'Choose a Markdown resume directly inside src/resumes/: {source}\n')
+    name = output_name(source)
+    # Everything under Export/ is ignored: a timestamped history plus a Latest copy for previewing.
+    record = ROOT / 'Export' / source.stem / f'{name} - {timestamp}'
+    latest = ROOT / 'Export' / 'Latest' / source.stem
+    # The tracked public copy. Written only when asked, so publishing is always a deliberate step.
+    published = ROOT / 'Published' / source.stem.title()
     # Build in isolation so stale PDFs cannot be mistaken for a successful export.
     with tempfile.TemporaryDirectory(prefix='resume-export-') as temp:
         temp = Path(temp)
         reference = temp / 'reference.docx'
         build_reference(pandoc, ENGINE / 'styles/theme.json', reference)
-        docx = temp / source.with_suffix('.docx').name
-        # Keep stdout to the published paths. Pandoc and LibreOffice must not write there;
-        # the publish workflow commits exactly the lines this script prints.
+        docx = temp / f'{name}.docx'
+        # Pandoc and LibreOffice must not write to stdout;
+        # stdout lists exactly the files this script wrote.
         # Name the reader explicitly so YAML front matter is always parsed as metadata
         # (title, subtitle, lang) and never printed, whatever the file extension or Pandoc defaults.
         subprocess.run([pandoc, '--from', 'markdown+yaml_metadata_block', str(source), '--reference-doc', str(reference), '-o', str(docx)], check=True, stdout=subprocess.DEVNULL)
@@ -84,8 +95,10 @@ for source in sources:
         record.parent.mkdir(parents=True, exist_ok=True)
         record.mkdir(exist_ok=False)
         latest.mkdir(parents=True, exist_ok=True)
+        targets = [record, latest] + ([published] if args.publish else [])
+        if args.publish:
+            published.mkdir(parents=True, exist_ok=True)
         for file in (docx, pdf):
-            shutil.copy2(file, record / file.name)
-            print((record / file.name).relative_to(ROOT))
-            shutil.copy2(file, latest / file.name)
-            print((latest / file.name).relative_to(ROOT))
+            for folder in targets:
+                shutil.copy2(file, folder / file.name)
+                print((folder / file.name).relative_to(ROOT))
