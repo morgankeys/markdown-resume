@@ -101,7 +101,7 @@ def build_reference(pandoc, theme_path, output):
             set_element(item, 'pitch', val='variable')
     # Do not embed Arial Black here. Pandoc copies the embed relationship into the
     # exported document and drops the font file, and LibreOffice then refuses to open it.
-    # Export installs Arial Black and subsets it into the PDF instead.
+    # export.py loads styles/fonts/ into LibreOffice's profile, which subsets it into the PDF instead.
     files['word/fontTable.xml'] = ET.tostring(fonts, encoding='utf-8', xml_declaration=True)
     styles = ET.fromstring(files['word/styles.xml'])
     by_id = {s.get(tag('styleId')): s for s in styles.findall(tag('style'))}

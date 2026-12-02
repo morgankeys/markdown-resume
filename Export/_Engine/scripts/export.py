@@ -66,6 +66,12 @@ for source in sources:
         # (title, subtitle, lang) and never printed, whatever the file extension or Pandoc defaults.
         subprocess.run([pandoc, '--from', 'markdown+yaml_metadata_block', str(source), '--reference-doc', str(reference), '-o', str(docx)], check=True, stdout=subprocess.DEVNULL)
         finalize_docx(docx, ENGINE / 'styles/theme.json')
+        # LibreOffice also loads fonts from its profile's user/fonts folder. Supplying the bundled
+        # faces there means the PDF uses them whether or not this machine has them installed.
+        profile_fonts = temp / 'lo-profile' / 'user' / 'fonts'
+        profile_fonts.mkdir(parents=True)
+        for font in (ENGINE / 'styles/fonts').glob('*.[ot]tf'):
+            shutil.copy2(font, profile_fonts / font.name)
         subprocess.run([soffice, '-env:UserInstallation=' + (temp / 'lo-profile').as_uri(), '--headless', '--convert-to', 'pdf:writer_pdf_Export', '--outdir', str(temp), str(docx)], check=True, stdout=subprocess.DEVNULL)
         pdf = docx.with_suffix('.pdf')
         if not pdf.exists() or pdf.stat().st_size == 0:
