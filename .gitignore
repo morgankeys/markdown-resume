@@ -1,9 +1,5 @@
-# Ignore local generations so a preview export is not an accidental source commit.
-# CI force-adds each timestamped run and Export/Latest/ when it publishes them.
-# Those tracked copies are the portfolio files; see README "Published copies".
-/Export/*
-!Export/.gitkeep
-!Export/_Engine/
-!Export/_Engine/**
+# Local exports (timestamped preview history). Never committed.
+# Public copies live in the tracked Published/ folder; see README "Publishing".
+/Export/
 __pycache__/
 .DS_Store
