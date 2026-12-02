@@ -29,11 +29,15 @@ def apply(style, values):
         style.remove(link)
     run = properties(style, 'rPr')
     paragraph = properties(style, 'pPr')
-    # Remove built-in theme fonts, sizes, and colors before applying our values.
-    for name in ('rFonts', 'sz', 'szCs', 'color', 'b', 'bCs', 'i', 'iCs'):
+    # Remove built-in theme fonts, sizes, colors and letter spacing before applying our values.
+    # Pandoc's Subtitle carries character spacing and a list-level setting that the theme does not use.
+    for name in ('rFonts', 'sz', 'szCs', 'color', 'b', 'bCs', 'i', 'iCs', 'spacing', 'kern'):
         node = run.find(tag(name))
         if node is not None:
             run.remove(node)
+    numbering = paragraph.find(tag('numPr'))
+    if numbering is not None:
+        paragraph.remove(numbering)
     set_element(run, 'rFonts', ascii=values['font'], hAnsi=values['font'], eastAsia=values['font'], cs=values['font'])
     for name in ('sz', 'szCs'):
         set_element(run, name, val=round(values['size_pt'] * 2))
@@ -51,6 +55,39 @@ def apply(style, values):
     set_element(paragraph, 'keepNext', val=int(values.get('keep_with_next', False)))
     set_element(paragraph, 'pageBreakBefore', val=0)
 
+def finalize_docx(path, theme_path):
+    """Pin bullet glyphs to the body font and confirm the YAML title became the Title paragraph."""
+    font = json.loads(theme_path.read_text())['body']['font']
+    with ZipFile(path) as archive:
+        files = {name: archive.read(name) for name in archive.namelist()}
+    # Pandoc writes a plain U+2022 bullet with no font. LibreOffice then draws it from
+    # OpenSymbol, which puts private-use U+F0B7 in the PDF text layer and confuses ATS parsers.
+    numbering = ET.fromstring(files['word/numbering.xml'])
+    for level in numbering.iter(tag('lvl')):
+        fmt = level.find(tag('numFmt'))
+        if fmt is not None and fmt.get(tag('val')) == 'bullet':
+            # Newer Pandoc writes U+F0B7 for the Symbol font, which has no glyph in a text font.
+            set_element(level, 'lvlText', val='•')
+            set_element(properties(level, 'rPr'), 'rFonts', ascii=font, hAnsi=font, cs=font, hint='default')
+            # Pandoc indents bullet text 0.5 in per level; 0.25 in keeps more words per line.
+            depth = int(level.get(tag('ilvl'), 0)) + 1
+            set_element(properties(level, 'pPr'), 'ind', left=360 * depth, hanging=240)
+    files['word/numbering.xml'] = ET.tostring(numbering, encoding='utf-8', xml_declaration=True)
+    # Fail loudly if front matter was printed as body text instead of read as metadata.
+    paragraphs = ET.fromstring(files['word/document.xml']).iter(tag('p'))
+    texts = []
+    for paragraph in paragraphs:
+        style = paragraph.find(f'{tag("pPr")}/{tag("pStyle")}')
+        texts.append((style.get(tag('val')) if style is not None else None, ''.join(t.text or '' for t in paragraph.iter(tag('t')))))
+    if not texts or texts[0][0] != 'Title':
+        raise RuntimeError('Resume must start with a YAML title; the name did not render as the Title style')
+    leaked = [text for _, text in texts if re.match(r'\s*(title|subtitle|lang)\s*:', text)]
+    if leaked:
+        raise RuntimeError(f'YAML front matter leaked into the document body: {leaked[0]!r}')
+    with ZipFile(path, 'w') as archive:
+        for name, content in files.items():
+            archive.writestr(name, content)
+
 def build_reference(pandoc, theme_path, output):
     theme = json.loads(theme_path.read_text())
     base = subprocess.check_output([pandoc, '--print-default-data-file=reference.docx'])
@@ -64,14 +101,26 @@ def build_reference(pandoc, theme_path, output):
             set_element(item, 'pitch', val='variable')
     # Do not embed Arial Black here. Pandoc copies the embed relationship into the
     # exported document and drops the font file, and LibreOffice then refuses to open it.
-    # Export installs Arial Black and subsets it into the PDF instead.
+    # export.py loads styles/fonts/ into LibreOffice's profile, which subsets it into the PDF instead.
+    # Pandoc's template points document defaults and unused styles at theme fonts (Aptos in
+    # Pandoc 3.9, Calibri/Cambria before). Pages then reports them missing. Use the body font.
+    theme_xml = files['word/theme/theme1.xml'].decode('utf-8')
+    replaced = set()
+    def body_font(match):
+        replaced.add(match.group(2))
+        return f'{match.group(1)}<a:latin typeface="{theme["body"]["font"]}"/>'
+    theme_xml = re.sub(r'(<a:(?:major|minor)Font>\s*)<a:latin typeface="([^"]*)"[^>]*/>', body_font, theme_xml)
+    files['word/theme/theme1.xml'] = theme_xml.encode('utf-8')
+    for font in list(fonts):
+        if font.get(tag('name')) in replaced - {theme['body']['font']}:
+            fonts.remove(font)
     files['word/fontTable.xml'] = ET.tostring(fonts, encoding='utf-8', xml_declaration=True)
     styles = ET.fromstring(files['word/styles.xml'])
     by_id = {s.get(tag('styleId')): s for s in styles.findall(tag('style'))}
-    groups = {'Normal': {}, 'BodyText': {}, 'FirstParagraph': {}, 'Title': theme['title'], 'Heading1': theme['section_heading'], 'Heading2': theme['job_heading'], 'Compact': theme['bullets']}
+    groups = {'Normal': {}, 'BodyText': {}, 'FirstParagraph': {}, 'Title': theme['title'], 'Subtitle': theme.get('subtitle', {}), 'Heading1': theme['section_heading'], 'Heading2': theme['job_heading'], 'Heading3': theme.get('subheading', theme['job_heading']), 'Compact': theme['bullets']}
     for name, overrides in groups.items():
         values = dict(theme['body'], **overrides)
-        values['keep_with_next'] = name in ('Title', 'Heading1', 'Heading2')
+        values['keep_with_next'] = name in ('Title', 'Subtitle', 'Heading1', 'Heading2', 'Heading3')
         apply(by_id[name], values)
     hyperlink = properties(by_id['Hyperlink'], 'rPr')
     color = theme['links']['color'].lstrip('#')

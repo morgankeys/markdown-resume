@@ -2,44 +2,58 @@
   "page": {
     "width_in": 8.5,
     "height_in": 11,
-    "margin_top_in": 1,
-    "margin_bottom_in": 1,
-    "margin_left_in": 1,
-    "margin_right_in": 1
+    "margin_top_in": 0.6,
+    "margin_bottom_in": 0.6,
+    "margin_left_in": 0.6,
+    "margin_right_in": 0.6
   },
   "body": {
     "font": "Arial",
-    "size_pt": 11,
+    "size_pt": 10,
     "color": "#434343",
-    "line_spacing": 1.15,
+    "line_spacing": 1.1,
     "space_before_pt": 0,
-    "space_after_pt": 3
+    "space_after_pt": 4
   },
   "title": {
     "font": "Arial Black",
-    "size_pt": 26,
+    "size_pt": 22,
     "color": "#434343",
-    "bold": true,
+    "bold": false,
     "space_before_pt": 0,
     "space_after_pt": 3
+  },
+  "subtitle": {
+    "size_pt": 12,
+    "color": "#434343",
+    "bold": false,
+    "space_before_pt": 0,
+    "space_after_pt": 4
   },
   "section_heading": {
     "size_pt": 10,
     "color": "#CC0000",
     "bold": true,
-    "space_before_pt": 20,
-    "space_after_pt": 6
+    "space_before_pt": 15,
+    "space_after_pt": 10
   },
   "job_heading": {
-    "size_pt": 11,
+    "size_pt": 10.5,
     "color": "#434343",
     "bold": true,
-    "space_before_pt": 12,
-    "space_after_pt": 3
+    "space_before_pt": 0,
+    "space_after_pt": 2
+  },
+  "subheading": {
+    "size_pt": 10.5,
+    "color": "#434343",
+    "bold": true,
+    "space_before_pt": 0,
+    "space_after_pt": 8
   },
   "bullets": {
     "space_before_pt": 0,
-    "space_after_pt": 3
+    "space_after_pt": 4
   },
   "links": {
     "color": "#434343",
