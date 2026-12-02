@@ -45,7 +45,7 @@ That link is a direct file URL a visitor can open or download. It keeps working 
 - `Export/_Engine/styles/theme.json`: editable fonts, colors, spacing, and page setup. Kept separate from supporting reference materials.
 - Git tracks the editing history of each Markdown version.
 
-Markdown conventions: YAML `title` for your name, optional YAML `subtitle` for the headline under it, `#` for section headings, `##` for job or school headings, `*` for bullets, and normal Markdown links and bold text. Blank lines separate paragraphs; extra blank lines do not add export spacing.
+Markdown conventions: YAML `title` for your name, optional YAML `subtitle` for the headline under it, `#` for section headings, `##` for job or school headings, `###` for subheadings, `*` for bullets, and normal Markdown links and bold text. Blank lines separate paragraphs; extra blank lines do not add export spacing.
 
 ## Styling
 
@@ -56,6 +56,7 @@ Edit `Export/_Engine/styles/theme.json` in any text editor, save it, then rerun 
 - `subtitle`: the headline line under your name (YAML `subtitle`).
 - `section_heading`: `#` headings (currently red `#CC0000`).
 - `job_heading`: `##` job and school headings.
+- `subheading`: `###` headings, such as the grouped earlier-experience entry. Defaults to `job_heading` if missing.
 - `bullets`: bullet paragraph text and spacing. Bullet glyphs use the `body` font, so PDF text extraction yields a standard `•`.
 - `links`: hyperlink color and underline.
 - `page`: page dimensions and margins in inches.

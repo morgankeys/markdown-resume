@@ -117,10 +117,10 @@ def build_reference(pandoc, theme_path, output):
     files['word/fontTable.xml'] = ET.tostring(fonts, encoding='utf-8', xml_declaration=True)
     styles = ET.fromstring(files['word/styles.xml'])
     by_id = {s.get(tag('styleId')): s for s in styles.findall(tag('style'))}
-    groups = {'Normal': {}, 'BodyText': {}, 'FirstParagraph': {}, 'Title': theme['title'], 'Subtitle': theme.get('subtitle', {}), 'Heading1': theme['section_heading'], 'Heading2': theme['job_heading'], 'Compact': theme['bullets']}
+    groups = {'Normal': {}, 'BodyText': {}, 'FirstParagraph': {}, 'Title': theme['title'], 'Subtitle': theme.get('subtitle', {}), 'Heading1': theme['section_heading'], 'Heading2': theme['job_heading'], 'Heading3': theme.get('subheading', theme['job_heading']), 'Compact': theme['bullets']}
     for name, overrides in groups.items():
         values = dict(theme['body'], **overrides)
-        values['keep_with_next'] = name in ('Title', 'Subtitle', 'Heading1', 'Heading2')
+        values['keep_with_next'] = name in ('Title', 'Subtitle', 'Heading1', 'Heading2', 'Heading3')
         apply(by_id[name], values)
     hyperlink = properties(by_id['Hyperlink'], 'rPr')
     color = theme['links']['color'].lstrip('#')

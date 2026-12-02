@@ -44,6 +44,13 @@
     "space_before_pt": 0,
     "space_after_pt": 2
   },
+  "subheading": {
+    "size_pt": 10.5,
+    "color": "#434343",
+    "bold": true,
+    "space_before_pt": 0,
+    "space_after_pt": 2
+  },
   "bullets": {
     "space_before_pt": 0,
     "space_after_pt": 4
