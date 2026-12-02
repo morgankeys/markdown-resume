@@ -29,11 +29,34 @@ def output_name(source):
             return name
     return source.stem
 
-def warn_substituted_fonts(pdf):
-    """Tell the user (on stderr; stdout lists the written files) when LibreOffice swapped a theme font."""
-    key = lambda name: re.sub('[^a-z0-9]', '', name.lower())
+def key(name):
+    return re.sub('[^a-z0-9]', '', name.lower())
+
+def theme_fonts():
     theme = json.loads((ENGINE / 'styles/theme.json').read_text())
-    wanted = {v['font'] for v in theme.values() if isinstance(v, dict) and 'font' in v}
+    return {v['font'] for v in theme.values() if isinstance(v, dict) and 'font' in v}
+
+# Where this machine's own fonts live. A LibreOffice that ignores system fonts (such as the
+# bundled copy in Codex on macOS) otherwise falls back to Liberation Sans and Linux Libertine.
+SYSTEM_FONT_DIRS = [
+    Path('/System/Library/Fonts'), Path('/Library/Fonts'), Path.home() / 'Library/Fonts',
+    Path('/usr/share/fonts'), Path('/usr/local/share/fonts'), Path.home() / '.fonts', Path.home() / '.local/share/fonts',
+    Path(os.environ.get('WINDIR', r'C:\Windows')) / 'Fonts', Path(os.environ.get('LOCALAPPDATA', '')) / 'Microsoft/Windows/Fonts',
+]
+STYLE_SUFFIXES = ('', 'regular', 'mt', 'bold', 'boldmt', 'italic', 'italicmt', 'bolditalic', 'bolditalicmt', 'oblique', 'boldoblique')
+
+def system_font_files(fonts, dirs=SYSTEM_FONT_DIRS):
+    """Installed files for the theme fonts, e.g. Arial.ttf and Arial Bold.ttf for Arial, but not Arial Narrow.ttf."""
+    wanted = {key(font) + suffix for font in fonts for suffix in STYLE_SUFFIXES}
+    found = []
+    for folder in dirs:
+        if folder.is_dir():
+            found += [f for f in folder.rglob('*') if f.suffix.lower() in ('.ttf', '.otf') and key(f.stem) in wanted]
+    return found
+
+def substituted_fonts(pdf):
+    """Theme fonts LibreOffice could not find, so the PDF used a substitute instead."""
+    wanted = theme_fonts()
     text = pdf.read_bytes().decode('latin-1')
     # Embedded faces look like /BaseFont/CAAAAA+ArialMT; drop the subset prefix.
     embedded = {key(name.split('+')[-1]) for name in re.findall(r'/BaseFont\s*/([^\s/<>\[\]()]+)', text)}
@@ -43,8 +66,8 @@ def warn_substituted_fonts(pdf):
         matches = [font for font in wanted if name.startswith(key(font))]
         if matches:
             found.add(max(matches, key=len))
-    for font in sorted(wanted - found):
-        print(f'Warning: {font} is not installed where LibreOffice can see it; the PDF used a substitute font.', file=sys.stderr)
+    return sorted(wanted - found)
+
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('source', nargs='?', help='Resume name in src/resumes/, e.g. design for design.md (default: all)')
 parser.add_argument('--publish', action='store_true', help='Also copy the finished files to the tracked Published/<Resume>/ folder, replacing what is there')
@@ -58,6 +81,7 @@ if not pandoc or not soffice:
 sources = [RESUMES / f'{Path(args.source).stem}.md'] if args.source else sorted(RESUMES.glob('*.md'))
 if not sources:
     parser.exit(1, 'No resume Markdown files found.\n')
+refused = []
 timestamp = datetime.now(ZoneInfo('America/Denver')).strftime('%Y-%m-%d_%H-%M-%S-%f')
 for source in sources:
     source = source.resolve()
@@ -85,20 +109,31 @@ for source in sources:
         # faces there means the PDF uses them whether or not this machine has them installed.
         profile_fonts = temp / 'lo-profile' / 'user' / 'fonts'
         profile_fonts.mkdir(parents=True)
-        for font in (ENGINE / 'styles/fonts').glob('*.[ot]tf'):
+        # This machine's installed copies of the theme fonts go there too: they are only used to
+        # build the PDF locally and never enter the repository.
+        for font in system_font_files(theme_fonts()) + list((ENGINE / 'styles/fonts').glob('*.[ot]tf')):
             shutil.copy2(font, profile_fonts / font.name)
         subprocess.run([soffice, '-env:UserInstallation=' + (temp / 'lo-profile').as_uri(), '--headless', '--convert-to', 'pdf:writer_pdf_Export', '--outdir', str(temp), str(docx)], check=True, stdout=subprocess.DEVNULL)
         pdf = docx.with_suffix('.pdf')
         if not pdf.exists() or pdf.stat().st_size == 0:
             raise RuntimeError('LibreOffice did not produce a PDF')
-        warn_substituted_fonts(pdf)
+        missing = substituted_fonts(pdf)
+        for font in missing:
+            print(f'Warning: {font} is not installed where LibreOffice can see it; the PDF used a substitute font.', file=sys.stderr)
+        if missing and args.publish:
+            # The preview is still saved below; only the public copy is held back.
+            print('Not publishing: the PDF used substitute fonts. Install the fonts above and publish again.', file=sys.stderr)
+            refused.append(source.stem)
+        publish = args.publish and not missing
         # Publish only completed generations. Never overwrite an earlier timestamped run.
         record.parent.mkdir(parents=True, exist_ok=True)
         record.mkdir(exist_ok=False)
-        targets = [record] + ([published] if args.publish else [])
-        if args.publish:
+        targets = [record] + ([published] if publish else [])
+        if publish:
             published.mkdir(parents=True, exist_ok=True)
         for file in (docx, pdf):
             for folder in targets:
                 shutil.copy2(file, folder / file.name)
                 print((folder / file.name).relative_to(ROOT))
+if refused:
+    sys.exit(f'Did not publish: {", ".join(refused)}')
