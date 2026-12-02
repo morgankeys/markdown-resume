@@ -1,6 +1,5 @@
 ---
 title: Morgan Keys
-subtitle: Senior / Staff Product Designer
 lang: en-US
 ---
 

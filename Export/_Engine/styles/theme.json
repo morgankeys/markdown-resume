@@ -13,7 +13,7 @@
     "color": "#434343",
     "line_spacing": 1.1,
     "space_before_pt": 0,
-    "space_after_pt": 1.5
+    "space_after_pt": 4
   },
   "title": {
     "font": "Arial Black",
@@ -46,7 +46,7 @@
   },
   "bullets": {
     "space_before_pt": 0,
-    "space_after_pt": 1.5
+    "space_after_pt": 4
   },
   "links": {
     "color": "#434343",
