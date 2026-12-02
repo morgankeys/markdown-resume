@@ -23,9 +23,9 @@ The engine resolves paths from its own location, so the direct Python command al
 Each run writes two copies of every resume, and only after both the Word file and the PDF have been generated successfully.
 
 1. A timestamped folder under `Export/<role folder>/` named `[resume name] - [timestamp]`, containing the source filename with `.docx` and `.pdf` extensions. For example: `Export/Design jobs/Resume 2026 -  Design - 2026-11-13_12-30-00-123456/`. Timestamps use America/Denver time and include microseconds to distinguish quick repeat runs. All resumes exported in one run share the same timestamp. Earlier generations are preserved and never overwritten.
-2. The same two files, with no timestamp in the name, at `Export/Latest/<role folder>/`. This copy is replaced on every run. For the current design resume the stable files are `Export/Latest/Design jobs/Resume 2026 -  Design.pdf` and `Export/Latest/Design jobs/Resume 2026 -  Design.docx`. Another Markdown resume in a role folder gets its own pair beside those, named from its filename.
+2. The same two files, with no timestamp in the name, at `Export/Preview/<role folder>/`. This copy is replaced on every run. For the current design resume the files are `Export/Preview/Design jobs/Resume 2026 -  Design.pdf` and `Export/Preview/Design jobs/Resume 2026 -  Design.docx`. Another Markdown resume in a role folder gets its own pair beside those, named from its filename.
 
-`Export/_Engine/` is tracked. Generated resumes are ignored for ordinary commits, so a local preview export does not become part of a content change. Once CI has published `Export/Latest/`, a later local export will modify those tracked files; leave them out of the commit. Pushing to `main` republishes them.
+`Export/_Engine/` is tracked. Everything a local export writes is ignored, so running it leaves `git status` clean. The published `Export/Latest/<role folder>/` copies are written only by the publish workflow, which passes `--publish` to the script so the stable copy goes to `Latest` instead of `Preview`. Do not pass `--publish` locally; pushing to `main` republishes `Latest`.
 
 ## Published copies
 

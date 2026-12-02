@@ -44,7 +44,7 @@ jobs:
           fc-list : family | grep -qx 'Arial Black'
 
       - name: Export resumes
-        run: python3 Export/_Engine/scripts/export.py | tee "$RUNNER_TEMP/exports.txt"
+        run: python3 Export/_Engine/scripts/export.py --publish | tee "$RUNNER_TEMP/exports.txt"
 
       - name: Commit timestamped and Latest copies
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'

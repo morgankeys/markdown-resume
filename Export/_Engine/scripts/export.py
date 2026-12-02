@@ -34,6 +34,7 @@ def warn_substituted_fonts(pdf):
         print(f'Warning: {font} is not installed where LibreOffice can see it; the PDF used a substitute font.', file=sys.stderr)
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('source', nargs='?', help='Markdown path relative to the repository')
+parser.add_argument('--publish', action='store_true', help='Write the stable copy to the tracked Export/Latest/ (CI only); otherwise it goes to the ignored Export/Preview/')
 args = parser.parse_args()
 pandoc = shutil.which('pandoc')
 bundled = Path.home() / '.cache/codex-runtimes/codex-primary-runtime/dependencies/native/libreoffice-headless/libreoffice/LibreOfficeDev.app/Contents/MacOS/soffice'
@@ -52,8 +53,10 @@ for source in sources:
     if relative.parts[0] in {'Export', 'Reference', 'styles', 'scripts'} or len(relative.parts) < 2:
         parser.exit(1, 'Choose a resume inside a role folder.\n')
     record = ROOT / 'Export' / relative.parent / f'{source.stem} - {timestamp}'
-    # Stable path the portfolio site links to. Overwritten every run; the timestamped folder is not.
-    latest = ROOT / 'Export' / 'Latest' / relative.parent
+    # Stable copy, overwritten every run; the timestamped folder is not. Export/Latest/ is the
+    # tracked path the portfolio site links to, so only the publish workflow writes there.
+    # Local runs use the ignored Export/Preview/ and leave the working tree clean.
+    latest = ROOT / 'Export' / ('Latest' if args.publish else 'Preview') / relative.parent
     # Build in isolation so stale PDFs cannot be mistaken for a successful export.
     with tempfile.TemporaryDirectory(prefix='resume-export-') as temp:
         temp = Path(temp)
