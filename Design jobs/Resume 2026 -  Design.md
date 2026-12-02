@@ -1,8 +1,8 @@
 ---
-title: Morgan Keys
+
+## title: Morgan Keys
 subtitle: Senior / Staff Product Designer
 lang: en-US
----
 
 [morgankeys.com](http://morgankeys.com) · [linkedin.com/in/morgankeys](http://linkedin.com/in/morgankeys)
 
@@ -14,7 +14,7 @@ Denver, CO
 
 * Product designer and builder with 15 years of experience turning complex use cases into intuitive products, including 0→1 launches and most recently genAI experiences at Google.
 * Full-stack, end-to-end designer: research, flows & interaction, information architecture, design systems, and working coded prototypes (React, Claude Code) used to validate ideas and win buy-in.
-* Brings fragmented products together at the platform level: unified sign-up and sign-in across Autodesk and BuildingConnected, a navigation model that grew Boardable from one product to a multi-product platform, and Cisco’s legacy security suite reimagined as unified XDR. <!-- REVIEW: drafted wording -->
+* Brings fragmented products together at the platform level: unified sign-up and sign-in across Autodesk and BuildingConnected, a navigation model that grew Boardable from one product to a multi-product platform, and Cisco’s legacy security suite reimagined as unified XDR. 
 * Partners directly with executives and product, engineering and research leads to define new products. Patent co-inventor; HCI master’s (University of Michigan).
 
 # WORK EXPERIENCE
@@ -24,7 +24,7 @@ Denver, CO
 Sep 2026 - Present
 
 * Building open-source AI prototyping tools that help designers produce higher-fidelity, on-system prototypes.
-* Sharing the kit publicly on GitHub ([github.com/morgankeys](https://github.com/morgankeys)); used it to rebuild the portfolio site [morgankeys.com](http://morgankeys.com). <!-- REVIEW: drafted wording -->
+* Sharing the kit publicly on GitHub ([github.com/morgankeys](https://github.com/morgankeys)); used it to rebuild the portfolio site [morgankeys.com](http://morgankeys.com). 
 
 ## **UX Designer II (contract) at Google**
 
@@ -34,7 +34,7 @@ Jan 2026 - Aug 2026
 
 * Built an AI prototyping kit (design tokens, design-system primitives, and model skills) that improved the fidelity and consistency of Gemini-generated prototypes; piloted it with designers on the merchant team.
 * Prototyped core genAI flows for Business Home, Google’s next-gen merchant experience, in 8 weeks (summer 2026).
-* Led discovery for genAI features in Google Merchant Center, and designed emails and in-product prompts aimed at changing merchant behavior and moving key metrics. <!-- REVIEW: drafted wording; name the metric if you can share it -->
+* Led discovery for genAI features in Google Merchant Center, and designed emails and in-product prompts aimed at changing merchant behavior and moving key metrics. 
 
 ## **Senior Product Designer (sole designer) at Boardable**
 
@@ -52,13 +52,15 @@ Jan 2022 - Aug 2024
 
 * UX Lead on a 5-person team that reimagined Cisco’s legacy security suite as the unified XDR experience featured in Cisco’s RSA 2023 announcement; the redesign cut the core analyst workflow from 18+ steps to 3. Shaped the clickable prototype and UX direction, and guided two designers on the team. Co-presented to Cisco’s EVP of Security & Collaboration. Nominated for a UX Design Award.
 * Audited and provided recommendations on an e-commerce seller management experience.
-* Other notable clients included Google, Microsoft, and eBay.
-* Provided mentorship and project support to a junior designer.
+* Worked on products for clients ranging from e-commerce to IT to clinical trials.
+* Researched design methodology for Google's Area 120 organization, providing a roadmap and recommendations for how teams could product more inclusive and accessible products.
+* Provided mentorship and project support to other designers.
 
 ## **Senior User Experience Designer at Autodesk**
 
 Jun 2019 - Jan 2022
 
+* Primary designer for the BC Pro (General contractor) product team. Worked closely with PM to shape product vision and roadmap.
 * Drove a cross-functional effort to integrate BuildingConnected with Autodesk’s unified authentication platform. Combined multiple sign-up/sign-in flows into a single unified experience for new and legacy users. 80% of users moved to Autodesk ID with no significant drop-off.
 * Led an initiative to evaluate paths to full platform-product unification; presented findings to product group leaders and the division’s full design and research org. Identified how conflicting business models were blocking unification and how better models could improve down-market utilization.
 
@@ -66,15 +68,16 @@ Jun 2019 - Jan 2022
 
 Jul 2017 - Jun 2019
 
-* Developed a grouping experience for RFPs to help subcontractors track related jobs, a major customer pain point and a first for the construction-tech industry.
-* Operationalized a style guide by building a Sketch component library and working with engineers to develop new front-end components, and evangelized it to Design and Engineering teams. Improved color-palette accessibility.
+* Primary and founding designer for the Front-End team, focused on design systems and internationalization.
+* Built a Sketch component library and working with engineers to develop new front-end components, and evangelized it to Design and Engineering teams. Improved color-palette accessibility. This work inspired the creation of the Front-End team.
+* Developed a grouping experience for the Bid Board product to help subcontractors track related jobs, a major customer pain point and a first for the construction-tech industry.
 
 ## **Product Designer at OpenGov**
 
 Nov 2014 - Jul 2017
 
+* Primary designer for the Data Manager product team. Also, spent time as primary for the Budgeting product team.
 * Reimagined a tool for visualizing and editing financial taxonomies. Worked with subject-matter experts and the Customer Success team to develop a novel visualization/navigation that led to a $42K standalone contract and a US patent.
-* Developed linked-inputs pattern to add flexibility and ease to flagship Budgeting product.
 * Worked with the data science team to improve data-visualization experience and develop concepts for a budget projection tool.
 * Conceived and launched an OpenGov Network experience to allow local governments to explore profiles of similar governments.
 
@@ -82,9 +85,10 @@ Nov 2014 - Jul 2017
 
 Apr 2012 - Nov 2014
 
+* Primary desginer for the Enterprise product team, as well as supporting other teams.
 * Defined and shipped an admin experience that allowed organizations to track and restrict file sharing activity, meeting critical security needs and helping establish Hightail as an enterprise-level product.
 * Designed SAML configuration in the Admin experience, a key sales requirement.
-* Advocated for reviving Uplink, Hightail’s file-request experience, and redesigned it using analysis of user content; it added 8,000 users and 45,000 file sends in its first 3 months.
+* Advocated for reviving Hightail’s file-request experience, and redesigned it based on an analysis of user content; led to the launch of Hightail Uplink.
 
 ## **Earlier experience (2010–2012)**
 
@@ -102,13 +106,13 @@ Sep 2009 - Apr 2011
 
 Master of Science in Information
 
-Specializing in Human-Computer Interaction, Incentive Centered Design
+Specializing in Human-Computer Interaction
 
 ## **Pacific Lutheran University**
 
 Sep 2002 - May 2007
 
-Dual degree: Bachelor of Science in Mathematics, Bachelor of Arts in English
+Dual degree: Bachelor of Science in Mathematics, Bachelor of Arts in English, Creative Writing
 
 Minor in Computer Science
 
