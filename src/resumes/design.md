@@ -28,11 +28,11 @@ Sep 2026 – Present
 
 &nbsp;
 
-## **UX Designer II (contract) at Google**
+## **UX Designer (contract) at Google**
 
 Jan 2026 – Aug 2026
 
-(Contract via Magnit Global; L5-equivalent)
+(Contract via Magnit Global)
 
 * Built an AI prototyping kit (design tokens, design-system primitives, and model skills) that improved the fidelity and consistency of Gemini-generated prototypes; piloted it with designers on the merchant team.
 * Prototyped core genAI flows for Business Home, Google's next-gen merchant experience, in 8 weeks (summer 2026).
